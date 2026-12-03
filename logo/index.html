@@ -3,78 +3,129 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>장수램프 인트로 로고 연출 8종</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<title>장수램프 영상 인트로, 아웃트로 - 8종</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#232946;--amber:#f5a623;--ink:#1a1d2e;--sub:#5b6075;--line:#e3e1dc;--bg:#f6f5f2}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif}
-header{background:var(--navy);color:#fff;padding:36px max(4vw,16px) 28px}
-.in{max-width:1200px;margin:0 auto}
-h1{font-size:clamp(26px,3.8vw,40px);line-height:1.15;margin:0 0 10px}
-header p{margin:0;color:#cfd2e3;max-width:72ch}
-main{padding:28px max(4vw,16px) 56px}
-h2{font-size:22px;margin:30px 0 12px}
-.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:18px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
-.top{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:10px}
-.no{background:var(--navy);color:#fff;border-radius:999px;min-width:34px;height:34px;display:inline-grid;place-items:center;font-weight:700}
-.top h3{margin:0;font-size:20px}
-.tag{font-size:13px;color:var(--navy);background:#fdeccc;border-radius:999px;padding:2px 10px}
-.top p{flex-basis:100%;margin:2px 0 0;color:var(--sub)}
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.pair figure{margin:0}
-.pair video{width:100%;aspect-ratio:4/3;border-radius:10px;background:#000;display:block}
-.pair figcaption{font-size:14px;color:var(--sub);margin-top:4px;text-align:center}
-table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;font-size:15px}
-th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
-th{background:#efede8;text-align:center}
-td.c{text-align:center;white-space:nowrap}
-.note{color:var(--sub);font-size:14px;margin-top:8px}
-.refbox{background:#fff;border-radius:14px;padding:16px 20px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
-.refbox p{margin:6px 0}.refbox ol{margin:8px 0;padding-left:22px}
-@media(max-width:640px){.pair{grid-template-columns:1fr}}
+/* 우리그룹 보고서 양식: A4 가로(11.69 x 8.27in → 1169 x 827px), 상단 회색 그라데이션 밴드, 맑은 고딕, 하단 n / N */
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#7a7a7a;overflow:hidden}
+body{font-family:"Malgun Gothic","맑은 고딕","Noto Sans KR",sans-serif;color:#000}
+#wrap{position:fixed;inset:0;display:grid;place-items:center}
+#stage{width:1169px;height:827px;background:#fff;position:relative;transform-origin:center;box-shadow:0 6px 30px rgba(0,0,0,.35)}
+.band{position:absolute;left:0;top:0;width:100%;height:59px;background:linear-gradient(90deg,#eaeaea 0%,#c0c0c0 26%,#eaeaea 100%)}
+.title{position:absolute;left:6px;top:4px;height:50px;line-height:50px;font-size:32px;font-weight:700;letter-spacing:-.5px}
+.slide{position:absolute;inset:0;display:none}
+.slide.on{display:block}
+.head{position:absolute;left:26px;top:75px;width:1117px;font-size:16px;font-weight:700}
+.pno{position:absolute;left:0;right:0;top:793px;text-align:center;font-size:11px}
+.hint{position:absolute;right:26px;top:793px;font-size:11px;color:#d00;font-weight:700}
+/* 본문 좌측 (x 0.46 ~ 7.40in) */
+.vids{position:absolute;left:46px;top:108px;width:694px;display:grid;justify-items:center}
+.v{border:1px solid #000}
+.v video{display:block;width:100%;aspect-ratio:4/3;background:#000}
+.cap{font-size:13px;font-weight:700;padding:3px 6px;background:#e6e6e6;border-top:1px solid #000}
+.vrow{display:grid;grid-template-columns:1fr;gap:8px;width:400px}
+/* 우측 분석박스 (x 7.76in, w 3.83in) */
+.nt{position:absolute;left:776px;top:105px;font-size:16px;font-weight:700}
+.nb{position:absolute;left:776px;top:130px;width:383px;height:625px;border:1px solid #000;padding:10px 12px;font-size:12.5px;line-height:1.55}
+.nb b{display:block;margin-top:8px}
+.nb b:first-child{margin-top:0}
+.nb .d{padding-left:14px}
+.refs{display:flex;gap:6px;align-items:center;margin:6px 0 4px}
+.refs img{width:100%;min-width:0;border:1px solid #999;display:block}
+.refs .ar{flex:none;font-size:16px;font-weight:700}
+.refs figure{flex:1;min-width:0}
+.refs figcaption{font-size:11px;color:#444;text-align:center}
+.kind{display:inline-block;border:1px solid #000;padding:0 6px;font-size:12px;font-weight:700;margin-left:4px}
+.kind.d1{background:#000;color:#fff}
+/* 개요 표 */
+table{border-collapse:collapse;font-size:13px}
+th,td{border:1px solid #000;padding:5px 7px;vertical-align:middle}
+th{background:#e6e6e6;text-align:center}
+td.c{text-align:center}
+.ov{position:absolute;left:46px;top:120px;width:1077px}
+.ovrefs{position:absolute;left:46px;top:485px;width:1077px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;font-size:12.5px;text-align:center}
+.ovrefs img{width:100%;height:250px;object-fit:contain;border:1px solid #999;background:#fff}
+.nav{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:5}
+.nav button{font:inherit;font-size:14px;min-width:44px;min-height:36px;border:0;border-radius:6px;background:rgba(255,255,255,.9);cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header><div class="in">
-<h1>장수램프 제품소개 영상 인트로: 로고 연출 8종</h1>
-<p>보내주신 타사 예시 영상을 참고해, 장수램프 제품소개 영상 첫 장면에 로고가 나오는 인트로를 8가지 연출로 만들었습니다. 각 연출은 장수램프 로고와 WOOREE 로고 두 가지로 준비했고, 영상은 자동으로 반복 재생됩니다.</p>
-</div></header>
-<main><div class="in">
-<h2>참고한 타사 예시 영상</h2>
-<div class="refbox">
-<p>Satco · Nuvo Lighting의 제품소개 릴스 시리즈 "Product Spotlight" 3편(무선 도어벨, 상업용 다운라이트, LED 작업등)을 참고했습니다.</p>
-<ol>
-<li><b>인트로:</b> 본편 첫 장면 위에 시리즈 로고가 겹쳐 나오고, 빨간 원이 조명처럼 글자를 비추며 지나감</li>
-<li><b>라벨:</b> 로고 위에 작은 "Product" 라벨, 아래에 브랜드명이 차례로 붙음</li>
-<li><b>아웃트로:</b> 흰 화면에서 원이 다시 글자를 비춘 뒤 로고와 브랜드로 마무리</li>
-</ol>
-<p>아래 1번은 이 방식을 그대로 따랐고, 2~8번은 "빛으로 로고를 비춘다"는 같은 아이디어를 조명 회사답게 다른 방식으로 풀었습니다.</p>
-</div>
-</div>
-<div class="in"><h2>로고 연출 8가지</h2></div>
-<div class="in" id="list"></div>
-<div class="in">
-<p class="note">배경 영상은 퓨어스마트 방등 소개 편집본의 첫 장면이며, 로고가 잘 보이도록 살짝 어둡게 깔았습니다. 로고는 원본 파일(장수램프 Since 1966 / WOOREE 메인 로고)을 그대로 사용했습니다.</p>
-</div></main>
+<div id="wrap"><div id="stage">
+<div class="band"></div>
+<div class="title">장수램프 영상 인트로, 아웃트로 - 8종</div>
+<div id="slides"></div>
+</div></div>
+<div class="nav"><button id="prev" aria-label="이전">◀</button><button id="next" aria-label="다음">▶</button></div>
 <script>
 {
 const S=[
- ['스포트라이트 이동','예시 그대로','빛 원이 글자를 하나씩 옮겨 다니며 비추고 마지막 글자에서 멈춤. 원 안의 글자는 흰색으로 바뀜'],
- ['라이트 스윕','빛 모양 변형','희미한 로고 위를 가는 빛줄기가 비스듬히 훑고 지나가며 글자가 드러남'],
- ['스위치 ON','조명 콘셉트','흐린 로고가 두세 번 깜빡인 뒤 환하게 켜지고 은은한 빛이 번짐'],
- ['글자 순차 등장','라벨 리듬 응용','글자가 하나씩 아래에서 올라오고 마지막에 작은 빛 점이 찍힘'],
- ['원형 리빌','원 모양 응용','흰 화면 가운데서 빛 원이 커지며 본편이 열리고 로고가 남음'],
- ['포커스 인','렌즈 효과','흐릿하고 크게 보이던 로고가 렌즈 초점이 맞듯 선명해짐'],
- ['밝기 채움','제품 기능 연결','희미한 로고에 아래에서 위로 빛이 차오르며 밝아짐 (밝기 조절 기능 연상)'],
- ['빛 번짐 플래시','조명 콘셉트','화면이 하얗게 번쩍인 뒤 빛이 걷히며 로고가 남음']];
-const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('list').innerHTML=S.map((s,i)=>`<section class="card" id="s${i+1}">
-<div class="top"><span class="no">${i+1}</span><h3>${esc(s[0])}</h3><span class="tag">${esc(s[1])}</span><p>${esc(s[2])}</p></div>
-<div class="pair">
-<figure><video src="v/jangsu_${i+1}.mp4" autoplay muted loop playsinline preload="auto"></video><figcaption>${i+1}-A 장수램프</figcaption></figure>
-<figure><video src="v/wooree_${i+1}.mp4" autoplay muted loop playsinline preload="auto"></video><figcaption>${i+1}-B WOOREE</figcaption></figure>
-</div></section>`).join('');
+ {n:'스포트라이트 이동',k:1,line:'빛 원이 글자를 하나씩 옮겨 다니며 비추고 마지막 글자에서 멈춤',
+  src:'작업등 편 인트로',part:'빨간 원이 "o"에서 "igh"로 옮겨 가며 글자를 비춤. 원 안의 글자는 흰색으로 바뀜',
+  use:'같은 방식으로 빛 원이 장수램프 / WOOREE 글자를 차례로 비춘 뒤 마지막 글자에서 멈춤',img:[['c_in1','원이 "o" 위'],['c_in2','원이 "igh"로 이동']]},
+ {n:'라이트 스윕',k:0,line:'가는 빛줄기가 비스듬히 훑고 지나가며 희미한 로고가 드러남',
+  src:'작업등 편 인트로',part:'원이 글자 위를 지나가며 비추는 움직임',
+  use:'원 대신 가는 빛줄기로 바꿔, 빛이 지나간 자리부터 로고가 밝아지게 함',img:[['c_in1','원이 글자 위를 지나감']]},
+ {n:'스위치 ON',k:0,line:'흐린 로고가 두세 번 깜빡인 뒤 환하게 켜지고 빛이 번짐',
+  src:'작업등 편 인트로',part:'원 안에 들어온 글자만 빛을 받아 색이 바뀌는 표현',
+  use:'"빛을 받는다"는 표현을 로고 전체로 넓혀, 조명이 켜지듯 깜빡인 뒤 켜지는 연출로 바꿈 (조명 회사 콘셉트)',img:[['c_in2','원 안 글자만 흰색']]},
+ {n:'글자 순차 등장',k:1,line:'로고 글자가 하나씩 아래에서 올라오고 마지막에 작은 빛 점이 찍힘',
+  src:'도어벨 편 아웃트로 / 작업등 편 인트로',part:'"S-p-o" 글자가 하나씩 나타나고, "Product" 라벨과 브랜드명이 차례로 붙는 리듬',
+  use:'로고 글자를 하나씩 등장시키고, 마지막에 빛 점으로 마무리',img:[['a_out_3_0','글자가 하나씩 등장'],['c_in3','라벨·브랜드가 차례로']]},
+ {n:'원형 리빌',k:0,line:'흰 화면 가운데서 빛 원이 커지며 본편이 열리고 로고가 남음',
+  src:'도어벨 편 아웃트로',part:'화면 가운데 놓인 큰 빨간 원',
+  use:'원을 화면 전환 장치로 키워서, 원 안에서 본편 화면이 열리게 함',img:[['a_out_1_4','화면 중앙의 큰 원']]},
+ {n:'포커스 인',k:0,line:'흐릿하고 크게 보이던 로고가 렌즈 초점이 맞듯 선명해짐',
+  src:'도어벨 편 아웃트로',part:'마지막에 로고가 화면 중앙에 또렷하게 자리 잡는 마무리 장면',
+  use:'로고가 자리 잡는 순간을 카메라 초점이 맞는 효과로 표현',img:[['a_out_0_6','로고가 또렷하게 정착']]},
+ {n:'밝기 채움',k:1,line:'희미한 로고에 아래에서 위로 빛이 차오르며 밝아짐',
+  src:'도어벨 편 본편 기능 자막',part:'"충전식 배터리" 자막 옆 배터리 아이콘이 아래에서 위로 차오름',
+  use:'차오르는 표현을 로고에 적용. 퓨어스마트의 밝기 조절 기능과도 연결됨',img:[['a_batt','배터리 비어 있음'],['a_batt2','배터리 차오름']]},
+ {n:'빛 번짐 플래시',k:0,line:'화면이 하얗게 번쩍인 뒤 빛이 걷히며 로고가 남음',
+  src:'도어벨 편 본편 → 아웃트로 전환',part:'본편 화면이 흰 화면으로 바뀌며 아웃트로로 넘어가는 컷',
+  use:'흰 화면 전환을 "빛이 번쩍이는" 효과로 바꾸고, 빛이 걷히면 로고가 남게 함',img:[['a_tr_3_8','본편'],['a_tr_3_4','흰 화면으로 전환']]}];
+const N=S.length+1, esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const kind=k=>k?'<span class="kind d1">직접 참고</span>':'<span class="kind">응용</span>';
+let h=`<section class="slide" data-i="0">
+<div class="head">보내주신 타사 예시(Satco · Nuvo "Product Spotlight" 릴스 3편)를 참고해 로고 연출 8종을 만들었습니다.</div>
+<table class="ov"><thead><tr><th style="width:50px">No</th><th style="width:170px">연출</th><th>어떻게 보이나</th><th style="width:250px">참고한 예시 장면</th><th style="width:90px">구분</th></tr></thead><tbody>
+${S.map((s,i)=>`<tr><td class="c">${i+1}</td><td>${esc(s.n)}</td><td>${esc(s.line)}</td><td>${esc(s.src)}</td><td class="c">${s.k?'직접 참고':'응용'}</td></tr>`).join('')}
+</tbody></table>
+<div class="ovrefs">
+<div><img src="ref/c_in2.jpg" alt=""><div>작업등 편: 인트로 "Product Spotlight"</div></div>
+<div><img src="ref/a_batt2.jpg" alt=""><div>도어벨 편: 본편 기능 자막</div></div>
+<div><img src="ref/a_out_0_6.jpg" alt=""><div>도어벨 편: 아웃트로</div></div>
+</div>
+<div class="pno">1 / ${N}</div><div class="hint">← → 키로 넘겨 보세요</div></section>`;
+h+=S.map((s,i)=>`<section class="slide" data-i="${i+1}">
+<div class="head">${i+1}. ${esc(s.n)} : ${esc(s.line)}</div>
+<div class="vids"><div class="vrow">
+<div class="v"><video data-src="v/jangsu_${i+1}.mp4" muted loop playsinline></video><div class="cap">${i+1}-A 장수램프</div></div>
+<div class="v"><video data-src="v/wooree_${i+1}.mp4" muted loop playsinline></video><div class="cap">${i+1}-B WOOREE</div></div>
+</div></div>
+<div class="nt">[ 참고 샘플 ]${kind(s.k)}</div>
+<div class="nb">
+<b>▶ 참고 영상</b><div class="d">- Satco · Nuvo "Product Spotlight" ${esc(s.src)}</div>
+<div class="refs">${s.img.map((m,j)=>(j?'<span class="ar">→</span>':'')+`<figure><img src="ref/${m[0]}.jpg" alt=""><figcaption>${esc(m[1])}</figcaption></figure>`).join('')}</div>
+<b>▶ 참고한 부분</b><div class="d">- ${esc(s.part)}</div>
+<b>▶ 적용</b><div class="d">- ${esc(s.use)}</div>
+</div>
+<div class="pno">${i+2} / ${N}</div></section>`).join('');
+document.getElementById('slides').innerHTML=h;
+const slides=[...document.querySelectorAll('.slide')];
+let cur=0;
+function show(i){
+  cur=Math.max(0,Math.min(N-1,i));
+  slides.forEach((s,k)=>{const on=k===cur;s.classList.toggle('on',on);
+    s.querySelectorAll('video').forEach(v=>{if(on){if(!v.src)v.src=v.dataset.src;const p=v.play();if(p)p.catch(()=>{});}else v.pause();});});
+  try{history.replaceState(null,'','#p'+(cur+1))}catch(e){}
+}
+function fit(){const st=document.getElementById('stage');const s=Math.min(innerWidth/1189,innerHeight/(847+70));st.style.transform=`scale(${s})`;}
+addEventListener('resize',fit);fit();
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(cur+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(cur-1)}if(e.key==='Home')show(0);if(e.key==='End')show(N-1);});
+document.getElementById('prev').onclick=()=>show(cur-1);document.getElementById('next').onclick=()=>show(cur+1);
+const m=/^#p(\d+)$/.exec(location.hash);show(m?+m[1]-1:0);
 }
 </script>
 </body>
